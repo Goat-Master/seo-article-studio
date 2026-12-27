@@ -1,0 +1,14 @@
+Swapping USDC to USDT on Solana? It's a normal token swap, so treat it like one.
+
+- Keep a little SOL in the wallet. The network fee is paid in SOL, even for stablecoin swaps.
+- Read the quote. Pool fees, pool balance and trade size mean the rate isn't always exactly 1:1.
+- Keep slippage low, but not so low that the swap fails.
+- Check the minimum received in your wallet prompt before approving.
+- Make sure it's the real token. Fake "USDT" and "USDC" tokens copy the name and logo, so check that the token is verified in the app.
+
+Sending to an exchange that only takes USDT? Swap first, then send on the Solana network.
+
+The full swap screen, field by field:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=swap-usdc-to-usdt
+
+$SOL $USDC $USDT #Solana #DeFi

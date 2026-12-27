@@ -1,0 +1,13 @@
+Tokens in your Solana wallet that you never bought? Most active wallets have them.
+
+Sending a token to any address costs next to nothing, so scammers airdrop them in bulk. The token itself can't take anything. The risk starts when you interact:
+- A name or description with a website = claim link = likely wallet drainer
+- A big "$ value" usually comes from a tiny pool at a fake price, and selling tends to fail or redirect you
+- Lookalike USDC or JUP: only the mint address tells you what's real
+
+What to do: hide it in Phantom or Solflare, burn only through the wallet's own feature, never visit the link.
+
+Bonus: every token you've ever held has its own token account holding about 0.002 SOL of rent. Empty ones keep that SOL until closed. Closing them in bulk gives it back, and the Dust Sweeper does that in one pass:
+https://swap.io/dust-sweeper?utm_source=coinmarketcap&utm_medium=article&utm_campaign=solana-wallet-spam-tokens
+
+$SOL #Solana #Web3Security

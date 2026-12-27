@@ -1,0 +1,101 @@
+{
+  "source": "google-trends",
+  "seed": "solana dex, meta aggregator, crypto swap app, usdc to sol, swap tokens",
+  "location": "Worldwide",
+  "language": "English",
+  "period": "past 3 months",
+  "collectedAt": "2026-11-12T12:25:00.000Z",
+  "rows": [
+    {
+      "keyword": "solana dex",
+      "kind": "seed",
+      "interest": 23
+    },
+    {
+      "keyword": "meta aggregator",
+      "kind": "seed",
+      "interest": 0
+    },
+    {
+      "keyword": "crypto swap app",
+      "kind": "seed",
+      "interest": 0
+    },
+    {
+      "keyword": "usdc to sol",
+      "kind": "seed",
+      "interest": 3
+    },
+    {
+      "keyword": "swap tokens",
+      "kind": "seed",
+      "interest": 2
+    },
+    {
+      "keyword": "phantom",
+      "kind": "rising",
+      "change": "+140%",
+      "relatedTo": "solana dex"
+    },
+    {
+      "keyword": "axiom",
+      "kind": "rising",
+      "change": "+100%",
+      "relatedTo": "solana dex"
+    },
+    {
+      "keyword": "uniswap",
+      "kind": "rising",
+      "change": "+90%",
+      "relatedTo": "solana dex"
+    },
+    {
+      "keyword": "bullx",
+      "kind": "rising",
+      "change": "+80%",
+      "relatedTo": "solana dex"
+    },
+    {
+      "keyword": "dex screener solana",
+      "kind": "rising",
+      "change": "+70%",
+      "relatedTo": "solana dex"
+    },
+    {
+      "keyword": "1 sol to usd",
+      "kind": "rising",
+      "change": "Breakout",
+      "relatedTo": "usdc to sol"
+    },
+    {
+      "keyword": "fomo",
+      "kind": "rising",
+      "change": "+500%",
+      "relatedTo": "usdc to sol"
+    },
+    {
+      "keyword": "axiom",
+      "kind": "rising",
+      "change": "+350%",
+      "relatedTo": "usdc to sol"
+    },
+    {
+      "keyword": "sol to usd",
+      "kind": "rising",
+      "change": "+80%",
+      "relatedTo": "usdc to sol"
+    },
+    {
+      "keyword": "usdc to usd",
+      "kind": "rising",
+      "change": "+60%",
+      "relatedTo": "usdc to sol"
+    },
+    {
+      "keyword": "uniswap",
+      "kind": "top",
+      "change": "100",
+      "relatedTo": "swap tokens"
+    }
+  ]
+}

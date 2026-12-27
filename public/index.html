@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeFi Article Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Auth gate (covers the app until signed in + approved) -->
+  <div id="gate" class="gate hidden">
+    <div class="gate-box">
+      <div class="brand center">
+        <span class="logo">◆</span>
+        <h1>DeFi Article Studio</h1>
+      </div>
+      <div id="gateBody"></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <h1>DeFi Article Studio</h1>
+    </div>
+    <div class="topbar-right">
+      <div id="usageMeter" class="usage-meter" title="Today's generation usage"></div>
+      <button class="ghost small" id="planBtn">Content plan</button>
+      <button class="ghost small" id="crBtn">Change requests</button>
+      <button class="ghost small" id="autopilotBtn" style="display:none">Autopilot</button>
+      <button class="ghost small" id="adminBtn" style="display:none">Admin</button>
+      <div id="userBadge" class="user-badge"></div>
+      <button class="ghost small" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <nav class="agent-tabs">
+    <a href="/seo-report.html">Agent 1 · SEO report</a>
+    <a href="/" class="active">Agent 2 · Articles</a>
+    <a href="/platforms.html">Agent 3 · Platforms</a>
+  </nav>
+
+  <main class="layout">
+    <aside class="panel compose">
+      <h2>New article</h2>
+      <form id="genForm">
+        <label>
+          Type
+          <select name="type" id="type">
+            <option value="educational">Educational explainer</option>
+            <option value="news">News / market analysis</option>
+            <option value="deep-dive">Protocol deep-dive</option>
+            <option value="opinion">Opinion / thought leadership</option>
+            <option value="support">Support article (links into /learn)</option>
+          </select>
+        </label>
+        <p class="hint" id="typeHint"></p>
+
+        <label id="toolPageRow" class="hidden">
+          App page
+          <select id="toolPage"></select>
+        </label>
+
+        <label>
+          Title <span class="opt">(optional)</span>
+          <input name="title" id="title" placeholder="e.g. The Best Solana DEXs of 2026" />
+        </label>
+
+        <label>
+          Topic <span class="opt">(optional)</span>
+          <input name="topic" id="topic" placeholder="e.g. How to swap SOL to USDC on Solana" />
+        </label>
+
+        <label>
+          Target keyword <span class="opt">(optional — agent picks if blank)</span>
+          <input name="keywords" id="keywords" placeholder="e.g. best Solana DEX, swap SOL to USDC" />
+        </label>
+        <p class="hint">Fill in a title, a topic, or both. Add a keyword to steer the SEO.</p>
+
+        <label>
+          Backlink target <span class="opt">(the page this article sends readers to)</span>
+          <select id="destination"><option value="">Pick a /learn guide or tool page…</option></select>
+        </label>
+        <p class="hint">Logged as the sheet's Rec. Destination URL. The writer has to link it and the SEO pass fails if it doesn't. Required for support articles.</p>
+
+        <label>
+          Audience <span class="opt">(optional)</span>
+          <input name="audience" id="audience" placeholder="e.g. crypto-native founders" />
+        </label>
+
+        <label>
+          Target length (words)
+          <input name="lengthWords" id="lengthWords" type="number" value="1200" min="300" max="4000" step="100" />
+        </label>
+
+        <button type="submit" id="genBtn">Generate article</button>
+      </form>
+
+      <div class="refresh-box">
+        <h3>Refresh a /learn guide</h3>
+        <p class="hint">Rewrites an existing swap.io/learn guide with current figures, sources and app links, at the same URL.</p>
+        <select id="refreshUrl"></select>
+        <button class="ghost" id="refreshBtn2">Refresh guide</button>
+      </div>
+
+      <div class="publishers">
+        <h3>Publishing targets</h3>
+        <ul id="publisherList"></ul>
+        <p class="hint" id="sheetStatus"></p>
+      </div>
+    </aside>
+
+    <section class="panel work">
+      <div class="stats" id="stats"></div>
+      <div class="list-head">
+        <h2>Articles</h2>
+        <button class="ghost" id="refreshBtn">Refresh</button>
+      </div>
+      <div id="articleList" class="article-list"></div>
+    </section>
+  </main>
+
+  <!-- Editor modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="tabs">
+          <button class="tab active" data-tab="edit">Edit</button>
+          <button class="tab" data-tab="preview">Preview</button>
+          <button class="tab" data-tab="seo">SEO</button>
+          <button class="tab" data-tab="manual">Post manually</button>
+        </div>
+        <button class="close" id="closeModal">✕</button>
+      </div>
+      <div id="tabEdit" class="tab-pane">
+        <label>Title <input id="mTitle" /></label>
+        <label>Subtitle <input id="mSubtitle" /></label>
+        <label>Meta description <input id="mMeta" maxlength="200" /></label>
+        <label>Tags (comma-separated) <input id="mTags" /></label>
+        <label>Body (markdown)
+          <textarea id="mBody" rows="18"></textarea>
+        </label>
+      </div>
+      <div id="tabPreview" class="tab-pane hidden">
+        <article id="previewBody" class="preview"></article>
+      </div>
+      <div id="tabSeo" class="tab-pane hidden">
+        <div id="seoReport"></div>
+      </div>
+      <div id="tabManual" class="tab-pane hidden">
+        <p class="hint">For platforms without an API (Medium, Vocal, HackerNoon…): copy the article, paste it into the platform's editor and publish it there, then log the live link so it's tracked in the sheet.</p>
+        <label>Platform <select id="manPlatform"></select></label>
+        <ol class="man-steps">
+          <li>
+            <button class="ghost" id="manCopy">Copy formatted article</button>
+            <span class="hint" id="manCopyState">Keeps headings, bold, links and lists.</span>
+          </li>
+          <li>
+            <a class="ghost-btn" id="manOpen" target="_blank" rel="noopener">Open editor ↗</a>
+            <span class="hint">Paste with Ctrl+V, then publish it there.</span>
+          </li>
+          <li class="man-log">
+            <input id="manUrl" placeholder="Paste the live link (https://…)" />
+            <button id="manLog">Log it</button>
+          </li>
+        </ol>
+      </div>
+      <div class="modal-foot">
+        <span id="saveState" class="save-state"></span>
+        <button class="ghost" id="saveBtn">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin modal -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 style="margin:0;font-size:16px">Team access</h2>
+        <button class="close" id="closeAdmin">✕</button>
+      </div>
+      <div class="tab-pane">
+        <p class="hint">Approve who can use the studio. New sign-ins arrive as <strong>pending</strong>.</p>
+        <div id="userList" class="user-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change requests modal -->
+  <div id="crModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 style="margin:0;font-size:16px">Change requests</h2>
+        <button class="close" id="closeCr">✕</button>
+      </div>
+      <div class="tab-pane">
+        <p class="hint">Changes for swap.io go to the team as requests, never straight to the site. Each file in <code>change-requests/</code> shows here.</p>
+        <div id="crBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content plan modal -->
+  <div id="planModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 style="margin:0;font-size:16px">Content plan</h2>
+        <button class="close" id="closePlan">✕</button>
+      </div>
+      <div class="tab-pane">
+        <p class="hint">Keyword clusters from the SEO audit, in the order to write them. Autopilot writes the next uncovered keyword. Edit <code>content-plan.json</code> to change the plan.</p>
+        <div id="gscBox" class="gsc-box"></div>
+        <div id="planBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Autopilot modal -->
+  <div id="autopilotModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 style="margin:0;font-size:16px">🤖 Autopilot</h2>
+        <button class="close" id="closeAutopilot">✕</button>
+      </div>
+      <div class="tab-pane">
+        <p class="hint">The agent picks a fresh DeFi topic, writes the article, and publishes it to the platforms you check — automatically, on a schedule. No human step.</p>
+
+        <label class="switch-row">
+          <input type="checkbox" id="apEnabled" />
+          <span>Enable autopilot</span>
+        </label>
+
+        <label>Run every
+          <div class="interval-row">
+            <input type="number" id="apInterval" min="1" value="12" />
+            <select id="apUnit">
+              <option value="minutes">minutes</option>
+              <option value="hours" selected>hours</option>
+              <option value="days">days</option>
+            </select>
+          </div>
+        </label>
+
+        <label>Article type
+          <select id="apType">
+            <option value="rotate">Rotate through all types</option>
+            <option value="educational">Educational explainer</option>
+            <option value="news">News / market analysis</option>
+            <option value="deep-dive">Protocol deep-dive</option>
+            <option value="opinion">Opinion / thought leadership</option>
+          </select>
+        </label>
+
+        <label>Target length (words)
+          <input type="number" id="apLength" value="1200" min="300" max="4000" step="100" />
+        </label>
+
+        <div class="ap-label">Publish each article to:</div>
+        <div id="apTargets" class="ap-targets"></div>
+        <p class="hint">Leave all unchecked to auto-generate drafts only (still no human step, but nothing is published).</p>
+      </div>
+      <div class="modal-foot">
+        <span id="apStatus" class="save-state"></span>
+        <button class="ghost" id="apRunNow">Run one now</button>
+        <button id="apSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

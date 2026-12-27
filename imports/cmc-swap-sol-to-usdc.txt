@@ -1,0 +1,14 @@
+SOL to USDC is the most common swap on Solana. Three things people skip:
+
+1. Don't swap your whole SOL balance. Every transaction pays its fee in SOL, including the next one.
+2. Read the minimum received, not just the quote. It's the least USDC you've agreed to accept if the price moves.
+3. Check the USDC is the verified token. Fakes copy the name and logo.
+
+The quote already includes pool fees and price impact. The network fee is a fraction of a cent.
+
+Want to sell at a price you choose instead of the current one? That's what a limit order is for.
+
+Swap SOL to USDC from your own wallet:
+https://swap.io/s/SOL-USDC?utm_source=coinmarketcap&utm_medium=article&utm_campaign=swap-sol-to-usdc
+
+$SOL $USDC #Solana #DeFi

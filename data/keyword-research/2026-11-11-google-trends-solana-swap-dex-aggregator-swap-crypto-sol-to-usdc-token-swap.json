@@ -1,0 +1,155 @@
+{
+  "source": "google-trends",
+  "seed": "solana swap, dex aggregator, swap crypto, sol to usdc, token swap",
+  "location": "Worldwide",
+  "language": "English",
+  "period": "past 3 months",
+  "collectedAt": "2026-11-11T17:46:06.546Z",
+  "rows": [
+    {
+      "keyword": "solana swap",
+      "kind": "seed",
+      "interest": 7
+    },
+    {
+      "keyword": "dex aggregator",
+      "kind": "seed",
+      "interest": 1
+    },
+    {
+      "keyword": "swap crypto",
+      "kind": "seed",
+      "interest": 20
+    },
+    {
+      "keyword": "sol to usdc",
+      "kind": "seed",
+      "interest": 1
+    },
+    {
+      "keyword": "token swap",
+      "kind": "seed",
+      "interest": 14
+    },
+    {
+      "keyword": "solana price usd",
+      "kind": "rising",
+      "change": "+200%",
+      "relatedTo": "solana swap"
+    },
+    {
+      "keyword": "pancakeswap",
+      "kind": "rising",
+      "change": "+180%",
+      "relatedTo": "solana swap"
+    },
+    {
+      "keyword": "metamask",
+      "kind": "rising",
+      "change": "+170%",
+      "relatedTo": "solana swap"
+    },
+    {
+      "keyword": "phantom",
+      "kind": "rising",
+      "change": "+110%",
+      "relatedTo": "solana swap"
+    },
+    {
+      "keyword": "phantom wallet",
+      "kind": "rising",
+      "change": "+100%",
+      "relatedTo": "solana swap"
+    },
+    {
+      "keyword": "1inch",
+      "kind": "top",
+      "change": "100",
+      "relatedTo": "dex aggregator"
+    },
+    {
+      "keyword": "okx dex aggregator",
+      "kind": "top",
+      "change": "85",
+      "relatedTo": "dex aggregator"
+    },
+    {
+      "keyword": "okx dex",
+      "kind": "top",
+      "change": "60",
+      "relatedTo": "dex aggregator"
+    },
+    {
+      "keyword": "uni swap",
+      "kind": "rising",
+      "change": "Breakout",
+      "relatedTo": "swap crypto"
+    },
+    {
+      "keyword": "etherscan",
+      "kind": "rising",
+      "change": "Breakout",
+      "relatedTo": "swap crypto"
+    },
+    {
+      "keyword": "uniswap",
+      "kind": "rising",
+      "change": "+60%",
+      "relatedTo": "swap crypto"
+    },
+    {
+      "keyword": "axiom",
+      "kind": "rising",
+      "change": "+400%",
+      "relatedTo": "sol to usdc"
+    },
+    {
+      "keyword": "fomo",
+      "kind": "rising",
+      "change": "+300%",
+      "relatedTo": "sol to usdc"
+    },
+    {
+      "keyword": "phantom wallet",
+      "kind": "rising",
+      "change": "+80%",
+      "relatedTo": "sol to usdc"
+    },
+    {
+      "keyword": "sol to usd",
+      "kind": "rising",
+      "change": "+60%",
+      "relatedTo": "sol to usdc"
+    },
+    {
+      "keyword": "pirate token",
+      "kind": "rising",
+      "change": "Breakout",
+      "relatedTo": "token swap"
+    },
+    {
+      "keyword": "pirate swap",
+      "kind": "rising",
+      "change": "Breakout",
+      "relatedTo": "token swap"
+    },
+    {
+      "keyword": "sushiswap",
+      "kind": "rising",
+      "change": "Breakout",
+      "relatedTo": "token swap"
+    },
+    {
+      "keyword": "binance security breach token swap",
+      "kind": "rising",
+      "change": "Breakout",
+      "relatedTo": "token swap"
+    },
+    {
+      "keyword": "ethereum price",
+      "kind": "rising",
+      "change": "+400%",
+      "relatedTo": "token swap"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+What actually happens when you swap a token on Solana? Four things, in a few seconds.
+
+1. Quote: the app checks pools and market makers and estimates what you'd get.
+2. Route: your trade may use one pool, pass through a middle token, or split across several.
+3. Signature: your wallet approves that exact transaction, including your minimum received.
+4. Execution: every step lands, or the whole thing is undone.
+
+That last part matters. A swap is atomic, so a route can't stop halfway and leave you holding a middle token. If the result would fall below your minimum, it fails instead. You still pay the small network fee for a failed swap.
+
+The quote is only an estimate. The minimum received is the number that protects you.
+
+How aggregators choose those routes:
+https://swap.io/learn/how-dex-aggregators-find-better-routes-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=what-is-a-token-swap
+
+$SOL #Solana #DeFi

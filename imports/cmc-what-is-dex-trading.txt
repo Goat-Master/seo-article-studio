@@ -1,0 +1,22 @@
+What is DEX trading, in plain words?
+
+You swap tokens straight from your own wallet against on-chain liquidity pools. No exchange account, no deposit. A program on Solana settles the trade in seconds.
+
+How one trade works:
+- Pick the tokens and amount, and read the quote.
+- Set slippage. That fixes your minimum received.
+- Approve in your wallet.
+- If the price moves past your minimum, the trade fails instead of filling worse.
+
+Before every trade, check:
+- The token address, not the name or logo
+- The minimum received in the wallet prompt
+- Pool liquidity, because thin pools mean bigger price impact
+- A small SOL balance for fees
+
+Nobody can reverse a DEX trade, so the checks matter.
+
+DEX vs aggregator vs bridge vs CEX:
+https://swap.io/learn/dex-vs-aggregator-vs-bridge-vs-cex/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=what-is-dex-trading
+
+$SOL #Solana #DeFi

@@ -1,0 +1,17 @@
+Coin or token? Most people use the words interchangeably, but on Solana the difference shows up every time you swap.
+
+Coin: built into the chain. SOL is the only one here.
+Token: issued on top of the chain. USDC, JUP and every memecoin, whatever the name says.
+
+Why you'd notice:
+- fees are paid in SOL, so a wallet holding only USDC usually can't send a normal swap
+- your first swap into a token can lock about 0.002 SOL as rent for its token account. You get it back when you close the empty account
+- pools trade tokens, so SOL gets wrapped (WSOL) along the way. Apps normally do this for you
+- anyone can make a token called USDC with the right logo. Only one is real
+
+That last one is the expensive one. Check the token's address against the project's own site, not the ticker.
+
+A full swap walkthrough, from connecting a wallet to reading the screen:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=coin-vs-token-on-solana
+
+$SOL #Solana #Memecoins

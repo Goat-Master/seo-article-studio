@@ -1,0 +1,36 @@
+{
+  "name": "defi-article-studio",
+  "version": "0.1.0",
+  "description": "Agent that writes DeFi articles and a dashboard to review and publish them",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node dist/index.js",
+    "test": "tsx scripts/check-referral-links.ts",
+    "relog-links": "tsx scripts/relog-links.ts"
+  },
+  "keywords": [
+    "defi",
+    "content",
+    "claude",
+    "agent"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.127.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

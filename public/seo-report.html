@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO Report · DeFi Article Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .report-wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; }
+    .report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .report-head h1 { font-size: 20px; margin: 0; }
+    .report-meta { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
+    .section-title { font-size: 15px; margin: 26px 0 10px; }
+    .finding { border-left: 3px solid var(--border); padding: 6px 12px; margin: 10px 0; }
+    .finding.high { border-color: var(--danger); }
+    .finding.medium { border-color: var(--warn); }
+    .finding h3, .proposal h3 { margin: 0 0 4px; font-size: 14px; }
+    .finding p, .proposal p { margin: 4px 0; font-size: 13px; color: var(--text); line-height: 1.5; }
+    .proposal .what { background: var(--panel-2); border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
+    .proposal details { margin-top: 8px; font-size: 13px; }
+    .proposal .decided { font-size: 12px; color: var(--muted); }
+    .err-box { border: 1px solid var(--danger); color: var(--danger); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 10px 0; }
+    select.history { width: auto; margin: 0; padding: 6px 10px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <nav class="agent-tabs">
+    <a href="/seo-report.html" class="active">Agent 1 · SEO report</a>
+    <a href="/">Agent 2 · Articles</a>
+    <a href="/platforms.html">Agent 3 · Platforms</a>
+  </nav>
+  <div class="report-wrap">
+    <div class="report-head">
+      <h1>◆ SEO report</h1>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select class="history" id="history"></select>
+        <button class="ghost small" id="runNow">Run now</button>
+      </div>
+    </div>
+    <div class="report-meta" id="meta">Loading…</div>
+    <div id="report"></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fmt = (iso) => (iso ? new Date(iso).toLocaleString() : "never");
+    const KIND = { rule: "Rule for the writer", keyword: "Keyword for the plan", "change-request": "Change request for swap.io" };
+    const APPLIES = {
+      rule: "Accepting adds this line to brand.md, which the writer follows on every article:",
+      keyword: "Accepting adds this keyword to the content plan:",
+      "change-request": "Accepting saves this request in Change requests for the developers.",
+    };
+    let state = null;
+    let shown = null;
+
+    function toast(msg, kind = "") {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.className = "toast " + kind;
+      setTimeout(() => t.classList.add("hidden"), 3800);
+    }
+
+    async function api(path, opts) {
+      const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) location.href = "/";
+      if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+      return data;
+    }
+
+    function proposalHtml(r, p) {
+      const what =
+        p.kind === "rule" ? `<div class="what">${esc(p.rule)}</div>` :
+        p.kind === "keyword" ? `<div class="what"><strong>${esc(p.keyword)}</strong>${p.target ? ` → ${esc(p.target)}` : ""}</div>` :
+        `<details><summary>Read the request</summary><pre style="white-space:pre-wrap">${esc(p.markdown)}</pre></details>`;
+      const actions =
+        p.status === "open"
+          ? `<div class="actions"><button data-accept="${p.id}">Accept</button><button class="ghost" data-reject="${p.id}">Reject</button></div>`
+          : `<div class="decided">${p.status === "accepted" ? "✓ Accepted" : "✕ Rejected"} by @${esc(p.decidedBy)} · ${fmt(p.decidedAt)}</div>`;
+      return `<div class="card proposal">
+        <div class="meta">${KIND[p.kind] || esc(p.kind)}</div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.why)}</p>
+        <p class="muted" style="font-size:12px">${APPLIES[p.kind] || ""}</p>
+        ${what}
+        ${actions}
+      </div>`;
+    }
+
+    function render() {
+      const reports = state.reports || [];
+      const r = reports.find((x) => x.id === shown) || reports[0];
+      $("#history").innerHTML = reports.map((x) => `<option value="${x.id}" ${x === r ? "selected" : ""}>${fmt(x.createdAt)}</option>`).join("");
+      $("#history").style.display = reports.length > 1 ? "" : "none";
+      $("#runNow").disabled = state.running;
+      $("#runNow").textContent = state.running ? "Running…" : "Run now";
+      $("#meta").textContent = state.running
+        ? "The agent is running. This takes a few minutes; the page updates when it finishes."
+        : `Runs weekly. Last run ${fmt(state.lastRunAt)} · next ${fmt(state.nextRunAt)}`;
+      const err = state.lastError && (!r || state.lastRunAt > r.createdAt) ? `<div class="err-box">Last run failed: ${esc(state.lastError)}</div>` : "";
+      if (!r) {
+        $("#report").innerHTML = err + `<p class="muted">No report yet. The first one runs a few minutes after the server starts, or click Run now.</p>`;
+        return;
+      }
+      const open = r.proposals.filter((p) => p.status === "open").length;
+      $("#report").innerHTML = `${err}
+        ${r.gscError ? `<div class="err-box">Search Console data was unavailable: ${esc(r.gscError)} This report is based on the live pages only.</div>` : ""}
+        <div class="card">
+          <div class="meta">Search data ${esc(r.window)} · ${r.pagesChecked} pages checked</div>
+          <p style="margin:8px 0 0;font-size:14px;line-height:1.55">${esc(r.summary)}</p>
+        </div>
+        <h2 class="section-title">Proposals${open ? ` · ${open} to review` : ""}</h2>
+        ${r.proposals.map((p) => proposalHtml(r, p)).join("") || `<p class="muted">No proposals this week.</p>`}
+        <h2 class="section-title">Findings</h2>
+        ${r.findings.map((f) => `<div class="finding ${esc(f.severity)}"><h3>${esc(f.title)}</h3><p>${esc(f.detail)}</p></div>`).join("") || `<p class="muted">Nothing to flag.</p>`}`;
+    }
+
+    async function load() {
+      try {
+        state = await api("/api/seo-agent");
+        render();
+      } catch (err) {
+        $("#meta").textContent = err.message;
+      }
+      if (state?.running) setTimeout(load, 15000);
+    }
+
+    $("#history").addEventListener("change", (e) => { shown = e.target.value; render(); });
+    $("#runNow").addEventListener("click", async () => {
+      try {
+        state = await api("/api/seo-agent/run-now", { method: "POST" });
+        render();
+        setTimeout(load, 15000);
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+    $("#report").addEventListener("click", async (e) => {
+      const id = e.target.dataset.accept || e.target.dataset.reject;
+      if (!id) return;
+      const r = state.reports.find((x) => x.id === shown) || state.reports[0];
+      e.target.disabled = true;
+      try {
+        await api(`/api/seo-agent/${r.id}/proposals/${id}`, { method: "POST", body: JSON.stringify({ accept: !!e.target.dataset.accept }) });
+        toast(e.target.dataset.accept ? "Accepted ✓" : "Rejected", "ok");
+        await load();
+      } catch (err) {
+        e.target.disabled = false;
+        toast(err.message, "err");
+      }
+    });
+    load();
+  </script>
+</body>
+</html>

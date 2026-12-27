@@ -1,0 +1,16 @@
+Most Solana swaps never meet a buyer or seller. They trade against a liquidity pool.
+
+A pool holds two tokens, like SOL and USDC. You put one in, take the other out, and a formula sets the price from the ratio of what the pool holds. Liquidity providers supply those reserves and earn the swap fee.
+
+Why it matters when you swap:
+- Deep pool: your trade barely moves the price.
+- Thin pool: the same trade pushes the price against you. That's price impact.
+
+The same pair often trades across many pools on Raydium, Orca and Meteora, with different designs (constant product, concentrated liquidity, dynamic bins). That's why routes split trades across several pools.
+
+Before you sign, look at two numbers: price impact and minimum received. On new tokens, also remember liquidity can be withdrawn.
+
+How swap routes are chosen across pools:
+https://swap.io/learn/how-dex-aggregators-find-better-routes-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=what-is-a-liquidity-pool
+
+$SOL #Solana #DeFi

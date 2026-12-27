@@ -1,0 +1,17 @@
+"Transaction expired" or "blockhash not found" on Solana? Your swap didn't happen, and you weren't charged.
+
+Every Solana transaction carries a recent blockhash that works as an expiry date. If it isn't included in a block within roughly a minute, validators reject it.
+
+Common reasons it doesn't land in time:
+- the network is busy and there's no priority fee (or a low one)
+- the transaction got dropped on its way to the validator
+- the wallet popup sat open too long before you signed
+
+Expired is not the same as failed. A failed swap did land and still pays the network fee. An expired one never touched the chain.
+
+Before you retry, check your balance or your wallet on Solscan. Wallets sometimes show "expired" even when the swap went through, and retrying blindly can leave you with two trades.
+
+How slippage and minimum received decide whether a swap fails:
+https://swap.io/learn/slippage-price-impact-minimum-received/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=solana-transaction-expired
+
+$SOL #Solana #DeFi

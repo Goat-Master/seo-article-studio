@@ -1,0 +1,23 @@
+{
+  "_note": "Seed terms for the Ubersuggest keyword research (see src/keywordResearch.ts). Searched least-recently-used first, 3 per day on the free tier. Edit freely.",
+  "seeds": [
+    "solana swap",
+    "dex aggregator",
+    "swap crypto",
+    "sol to usdc",
+    "token swap",
+    "solana dex",
+    "meta aggregator",
+    "crypto swap app",
+    "usdc to sol",
+    "swap tokens",
+    "decentralized exchange",
+    "solana slippage",
+    "solana limit order",
+    "dca crypto",
+    "swap usdt to usdc",
+    "solana wallet",
+    "solana transaction",
+    "solana token"
+  ]
+}

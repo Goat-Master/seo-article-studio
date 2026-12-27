@@ -1,0 +1,22 @@
+Why did my Solana swap fail? 7 causes and how to fix them
+
+A failed swap leaves your tokens where they were. Only the small network fee is spent. What matters is which cause you hit:
+
+1. Slippage tolerance exceeded. The price moved more than your setting allowed, so the trade was cancelled to protect you. Retry with a fresh quote before widening slippage, and watch minimum received.
+
+2. Not enough SOL. Fees are paid in SOL, and a token you have never held needs a new account with a rent deposit of about 0.002 SOL. Keep 0.01 to 0.05 SOL in the wallet.
+
+3. Expired blockhash. A transaction is only valid for about a minute. Sign straight after quoting.
+
+4. Network congestion. Add a small priority fee when blocks are busy.
+
+5. The route changed. A pool in the route moved or lost liquidity. A fresh quote builds a new route.
+
+6. Token restrictions. A freeze authority or a Token-2022 transfer fee can block or tax transfers.
+
+7. Outdated wallet. Update the extension or app and reconnect.
+
+Full guide on slippage, price impact and minimum received:
+https://swap.io/learn/slippage-price-impact-minimum-received/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=why-did-my-solana-swap-fail
+
+$SOL #Solana #DeFi

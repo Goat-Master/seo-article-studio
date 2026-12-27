@@ -1,0 +1,21 @@
+"Insufficient SOL" while your wallet holds 200 USDC? Classic Solana trap.
+
+Network fees are paid in SOL only, whatever token the transaction moves. Priority fees and the deposit for each new token account come out of SOL too.
+
+Ways out:
+1. Withdraw a little SOL from an exchange (on the Solana network)
+2. Use a bridge that drops some SOL alongside your tokens
+3. Have another wallet send a small amount
+4. Use a gasless swap, where the fee is settled inside the trade
+
+How people end up here:
+- pressing "max" when selling SOL
+- withdrawing only USDC from an exchange
+- swapping into lots of new tokens, each needing a rent deposit
+
+Keep enough SOL for several transactions. And nobody helping you needs your seed phrase, only your public address.
+
+Which tool fits which job: exchange, bridge, DEX or aggregator:
+https://swap.io/learn/dex-vs-aggregator-vs-bridge-vs-cex/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=no-sol-for-gas-fees-solana
+
+$SOL #Solana #USDC

@@ -1,0 +1,20 @@
+New Solana token? 6 red flags to check before you swap
+
+Creating a token on Solana costs almost nothing, so check before you buy. A block explorer and the swap screen show most of this:
+
+1. Copied ticker. Names and logos prove nothing. Compare the mint address with the project's official one.
+
+2. Active mint authority. The creator can print new supply and sell it into the pool. On a launched token you want it revoked.
+
+3. Freeze authority enabled. It can lock your account so you cannot sell. Normal for regulated stablecoins, a warning sign on a new meme token.
+
+4. Thin liquidity, or liquidity that is not locked. High price impact on a small order means a shallow pool, and liquidity that is not locked can be pulled in one transaction.
+
+5. Holder concentration. If a few wallets hold most of the supply, a few sellers can crash the price.
+
+6. Hidden transfer fees. Token-2022 tokens can charge a fee on every transfer, so you receive less than the quote.
+
+Start with a tiny test buy and a tiny test sell. Full guide on trading new and low-liquidity tokens safely:
+https://swap.io/learn/trading-new-low-liquidity-tokens-safely/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=new-solana-token-red-flags
+
+$SOL #Solana #DeFi

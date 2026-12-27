@@ -1,0 +1,226 @@
+{
+  "_about": "What to write, in order, from the swap.io SEO brief (Oct 16, 2026). Edit freely: the app re-reads this file each time. status: active (write it), site-only, hold, skip. publish: false means drafts only. A keyword counts as covered once a live /learn guide or an article on that topic exists. Autopilot writes one guide per cluster in order first, then fills in the rest.",
+  "existingGuides": [
+    {
+      "url": "https://swap.io/learn/how-to-swap-tokens-on-solana/",
+      "title": "How to Swap Tokens on Solana (Step-by-Step Guide)",
+      "keywords": [
+        "how to swap tokens on solana",
+        "swap tokens solana"
+      ]
+    },
+    {
+      "url": "https://swap.io/learn/dex-vs-aggregator-vs-bridge-vs-cex/",
+      "title": "DEX vs Aggregator vs Bridge vs CEX",
+      "keywords": [
+        "what is a dex aggregator",
+        "dex vs aggregator",
+        "dex vs cex"
+      ]
+    },
+    {
+      "url": "https://swap.io/learn/how-dex-aggregators-find-better-routes-on-solana/",
+      "title": "How DEX Aggregators Find Better Routes on Solana",
+      "keywords": [
+        "how dex aggregators work",
+        "solana aggregator routing"
+      ]
+    },
+    {
+      "url": "https://swap.io/learn/slippage-price-impact-minimum-received/",
+      "title": "Slippage, Price Impact and Minimum Received",
+      "keywords": [
+        "slippage tolerance solana",
+        "price impact solana",
+        "minimum received"
+      ]
+    },
+    {
+      "url": "https://swap.io/learn/trading-new-low-liquidity-tokens-safely/",
+      "title": "Trading New and Low-Liquidity Tokens Safely",
+      "keywords": [
+        "trade new tokens safely solana",
+        "low liquidity tokens solana"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "id": "wallet-cleanup",
+      "name": "Wallet cleanup",
+      "order": 1,
+      "status": "active",
+      "intent": "Do a task now",
+      "competition": "Low to medium",
+      "type": "educational",
+      "target": "https://swap.io/dust-sweeper",
+      "keywords": [
+        "reclaim rent SOL",
+        "close empty token accounts solana",
+        "burn spam tokens solana",
+        "unwrap WSOL",
+        "close token account solana"
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "name": "Troubleshooting",
+      "order": 2,
+      "status": "active",
+      "intent": "Fix a problem",
+      "competition": "Medium",
+      "type": "educational",
+      "target": "https://swap.io/s/SOL-USDC",
+      "note": "The existing slippage guide covers slippage itself; link to it instead of repeating it.",
+      "keywords": [
+        "why did my solana swap fail",
+        "transaction failed solana",
+        "solana swap fees explained",
+        "slippage tolerance solana"
+      ]
+    },
+    {
+      "id": "quote-comparison",
+      "name": "Quote comparison",
+      "order": 3,
+      "status": "active",
+      "intent": "Compare options",
+      "competition": "Medium",
+      "type": "educational",
+      "target": "https://swap.io/s/SOL-USDC",
+      "note": "Explain how to compare quotes and show dated snapshots from one source, labelled as such. Never rank Jupiter, OKX DEX, DFlow and Hashflow against each other or declare a winner (the app checks this). No best-rate claims, never a Jupiter alternative.",
+      "keywords": [
+        "compare solana swap rates",
+        "jupiter vs okx dex",
+        "dflow vs jupiter",
+        "best solana dex aggregator"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security and trust",
+      "order": 4,
+      "status": "active",
+      "intent": "Verify before using",
+      "competition": "Low",
+      "type": "educational",
+      "target": "https://swap.io/about",
+      "note": "A /learn security page explaining the non-custodial model and its risks, published on swap.io itself. Not a review; no audit claims unless the team confirms them.",
+      "keywords": [
+        "is swap.io safe",
+        "swap.io non-custodial security",
+        "swap.io solana"
+      ]
+    },
+    {
+      "id": "order-types",
+      "name": "Order types",
+      "order": 5,
+      "status": "active",
+      "intent": "Learn, then act",
+      "competition": "Medium to high (gasless is the differentiator)",
+      "type": "educational",
+      "keywords": [
+        {
+          "keyword": "gasless swap solana",
+          "target": "https://swap.io/s/SOL-USDC"
+        },
+        {
+          "keyword": "solana limit order",
+          "target": "https://swap.io/l/SOL-USDC"
+        },
+        {
+          "keyword": "solana stop loss",
+          "target": "https://swap.io/l/SOL-USDC"
+        },
+        {
+          "keyword": "DCA solana",
+          "target": "https://swap.io/r/SOL-USDC"
+        },
+        {
+          "keyword": "recurring buy solana",
+          "target": "https://swap.io/r/SOL-USDC"
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "name": "How-to basics",
+      "order": 6,
+      "status": "active",
+      "intent": "Learn",
+      "competition": "High (Circle, Raydium, Solflare, Jupiter all publish these)",
+      "type": "educational",
+      "target": "https://swap.io/s/SOL-USDC",
+      "keywords": [
+        "how to swap tokens on solana",
+        "how to buy tokens on solana",
+        "how to get USDC on solana",
+        "what is a DEX aggregator"
+      ]
+    },
+    {
+      "id": "pairs",
+      "name": "Pair pages",
+      "order": 7,
+      "status": "hold",
+      "note": "On hold: pair pages only make sense once the app routes are served as real HTML, and they need the top pairs by volume.",
+      "keywords": [
+        "swap SOL to USDT",
+        "swap SOL to JUP",
+        "swap USDC to SOL",
+        "buy JitoSOL"
+      ]
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy",
+      "order": 8,
+      "status": "hold",
+      "note": "Not yet (brief): check legal and brand comfort first.",
+      "keywords": [
+        "private swap solana",
+        "private transfer solana"
+      ]
+    },
+    {
+      "id": "fiat",
+      "name": "Fiat on-ramp",
+      "order": 9,
+      "status": "skip",
+      "note": "Very high competition, dominated by exchanges.",
+      "keywords": [
+        "buy SOL with card",
+        "buy solana apple pay"
+      ]
+    }
+  ],
+  "toolPages": [
+    {
+      "path": "/dust-sweeper",
+      "name": "Dust Sweeper",
+      "keyword": "close empty token accounts solana"
+    },
+    {
+      "path": "/l/SOL-USDC",
+      "name": "Limit orders",
+      "keyword": "solana limit order"
+    },
+    {
+      "path": "/r/SOL-USDC",
+      "name": "Recurring orders (DCA)",
+      "keyword": "recurring buy solana"
+    },
+    {
+      "path": "/transfer",
+      "name": "Transfer",
+      "keyword": "send tokens to multiple wallets solana"
+    },
+    {
+      "path": "/about",
+      "name": "About",
+      "keyword": "swap.io solana"
+    }
+  ],
+  "_toolPagesNote": "App page copy is parked: the app routes are client-rendered, so Google cannot read copy on them. The content lives on /learn instead."
+}

@@ -1,0 +1,14 @@
+Setting up a Solana wallet for your first swap? Five steps, and the one mistake nobody can undo.
+
+1. Install Phantom, Solflare or Backpack, only from the official site or app store. Fake extensions copy the names.
+2. Write your recovery phrase on paper. Those 12 or 24 words ARE the wallet. No screenshots, no cloud, never typed into a website.
+3. Add some SOL, withdrawn on the Solana network. Every transaction pays a small fee in SOL, even stablecoin swaps.
+4. Connect to a swap app after checking the URL. Connecting only shares your public address.
+5. Before you sign, read the token address (not just the logo) and the minimum received.
+
+No real support team will ever ask for your recovery phrase.
+
+What the swap screen shows, field by field:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=set-up-a-solana-wallet
+
+$SOL #Solana #DeFi

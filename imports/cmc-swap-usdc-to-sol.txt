@@ -1,0 +1,17 @@
+Holding only USDC on Solana and want SOL? There's a catch: you need SOL to pay the fee for the swap that gets you SOL.
+
+Ways around it:
+- Withdraw a small amount of SOL from the exchange along with your USDC
+- Use a gasless swap, if your app offers one
+- Have someone send you a few cents of SOL
+
+Then the swap is simple: USDC in, SOL out, read the minimum received, approve.
+
+See "WSOL" somewhere? That's wrapped SOL, the token version programs trade. Most apps unwrap it for you.
+
+Buying a large amount? Splitting it, recurring buys or a limit order give you control over timing.
+
+Swap USDC to SOL from your own wallet:
+https://swap.io/s/USDC-SOL?utm_source=coinmarketcap&utm_medium=article&utm_campaign=swap-usdc-to-sol
+
+$SOL $USDC #Solana #DeFi

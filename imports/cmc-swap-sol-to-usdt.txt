@@ -1,0 +1,14 @@
+Swapping SOL to USDT before sending it to an exchange? The swap is the easy part. The send is where people lose money.
+
+- USDT on Solana only goes to Solana addresses. It's not the same as USDT on Tron or Ethereum.
+- On the exchange's deposit page, pick the Solana network and copy that address.
+- If the exchange doesn't take USDT on Solana, don't send it.
+- New address? Send a small test amount first.
+- Ignore "USDT" that shows up in your wallet uninvited. It's usually bait.
+
+Keep a little SOL in the wallet so you can pay the transfer fee.
+
+Swap SOL to USDT from your own wallet:
+https://swap.io/s/SOL-USDT?utm_source=coinmarketcap&utm_medium=article&utm_campaign=swap-sol-to-usdt
+
+$SOL $USDT #Solana #DeFi

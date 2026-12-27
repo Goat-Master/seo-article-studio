@@ -1,0 +1,21 @@
+"Swap" gets used for every crypto trade, but there are two very different things behind the word.
+
+On an exchange: you deposit, the company holds your tokens and the "swap" is an internal trade on its books.
+
+From your wallet: no deposit, no account. One on-chain transaction sends your tokens into a pool and the other token comes back in the same step. If the price moves past your slippage limit first, it fails and you keep what you had.
+
+What a wallet swap costs:
+- network fee (plus priority fee when busy)
+- pool fees, already in the quote
+- price impact on bigger trades
+- any app fee, shown before you sign
+
+Before you confirm:
+- check the token address, not the logo
+- read minimum received, not just the estimate
+- a few % price impact means the pool is thin for your size
+
+DEX vs aggregator vs bridge vs CEX, and when each fits:
+https://swap.io/learn/dex-vs-aggregator-vs-bridge-vs-cex/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=what-does-it-mean-to-swap-crypto
+
+$SOL #Solana #DeFi

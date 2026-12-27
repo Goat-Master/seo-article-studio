@@ -1,0 +1,16 @@
+You don't need an exchange account to swap crypto. A wallet, the token on Solana and a little SOL for fees will do.
+
+What changes when you leave the exchange:
+- you hold the funds, and nobody can reset a lost seed phrase
+- you can reach any token with on-chain liquidity, including the fakes
+- no support team can reverse a trade
+- no one keeps a statement for you, so keep your own records
+
+Connecting a wallet only shares your address. Signing is what moves funds, so read the signing prompt, not just the swap screen.
+
+An exchange can still be simpler for your first purchase with local currency. Many people use both: an exchange to get funds in and out, a wallet for swaps on-chain.
+
+The full walkthrough, step by step:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=swap-crypto-without-an-exchange
+
+$SOL #Solana #DeFi

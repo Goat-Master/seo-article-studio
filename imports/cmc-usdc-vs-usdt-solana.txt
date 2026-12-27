@@ -1,0 +1,17 @@
+USDC or USDT on Solana: both aim for $1, so what's actually different?
+
+Issuer: USDC comes from Circle, USDT from Tether. Both publish reserve reports on their own sites, and both can freeze tokens at specific addresses.
+
+Liquidity: most Solana pairs are quoted against SOL or USDC. A thin token may only trade against one stablecoin, so a USDT swap into it often routes through USDC first.
+
+Swapping USDC to USDT is close to 1:1, not exactly:
+- stable pools charge a small fee
+- an imbalanced pool shifts the price until arbitrage fixes it
+- under stress, stablecoins can wobble (USDC dipped below $1 for a few days in March 2023)
+
+Also: USDT on Ethereum and USDT on Solana are different tokens on different networks. And fake stablecoins copy names and logos, so check your wallet marks the token as verified.
+
+How aggregators build multi-step routes like USDT to USDC to token:
+https://swap.io/learn/how-dex-aggregators-find-better-routes-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=usdc-vs-usdt-on-solana
+
+$USDC $USDT #Solana

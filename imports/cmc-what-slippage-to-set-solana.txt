@@ -1,0 +1,21 @@
+What slippage should you actually set on Solana? It depends on the token, and one setting for everything costs you either failed swaps or worse fills.
+
+Common starting points:
+- Stablecoin to stablecoin: ~0.1%
+- Majors like SOL/USDC: ~0.5%
+- Established mid-caps: 0.5% to 1%
+- New or thin tokens: often 2% to 5%
+
+Too tight: swaps keep failing on fast-moving tokens.
+Too loose: fills land near minimum received every time, and sandwich bots get more room.
+
+Two things people mix up:
+- Minimum received is what your slippage setting really allows, in tokens. Read it before you sign.
+- Price impact is the cost of your own order in a shallow pool. More slippage doesn't fix it; a smaller order does.
+
+After a failure, raise slippage one step and get a fresh quote instead of jumping to 10%.
+
+Full breakdown of slippage, price impact and minimum received:
+https://swap.io/learn/slippage-price-impact-minimum-received/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=what-slippage-should-i-set-on-solana
+
+$SOL #Solana #DeFi

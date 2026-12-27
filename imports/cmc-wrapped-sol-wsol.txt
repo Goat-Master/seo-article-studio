@@ -1,0 +1,16 @@
+Found a "WSOL" token in your wallet after a swap? It's still your SOL.
+
+Wrapped SOL is SOL packaged as a regular SPL token, backed 1:1. Pools on Raydium, Orca and Meteora only handle SPL tokens, so swap apps wrap your SOL, run the trade, and usually unwrap it again inside the same transaction.
+
+When a WSOL balance stays visible, usually:
+- the app kept the account open for your next trade
+- a protocol, order or withdrawal paid out in WSOL
+
+What matters: WSOL can't pay network fees. Unwrap it from the token's page in Phantom, Solflare or Backpack, or swap WSOL to SOL, and you also get back the account's small rent deposit.
+
+Fake tokens copy the name, so check the token is marked verified before you sign anything.
+
+What actually happens on screen during a Solana swap:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=what-is-wrapped-sol-wsol
+
+$SOL #Solana #DeFi

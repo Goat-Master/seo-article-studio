@@ -1,0 +1,16 @@
+Ever opened the route details on a Solana swap and seen SOL go through USDC and a second token before reaching what you asked for?
+
+That's not a bug. Liquidity on Solana sits in many pools across Raydium, Orca, Meteora, Phoenix and others. A token's direct pool against SOL can be thin while its pool against USDC is deep, so an aggregator may chain through USDC, or split your order across two pools, to reduce price impact.
+
+The trade-off:
+- Every hop adds a pool fee (already included in the quote)
+- Every hop is one more pool whose price can move before execution
+- On liquid pairs like SOL/USDC, one pool is often enough
+- On thin tokens, a long route on a small order is a sign liquidity is shallow everywhere
+
+Before you sign, price impact and minimum received tell you more than the number of hops.
+
+How aggregators pick routes, step by step:
+https://swap.io/learn/how-dex-aggregators-find-better-routes-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=why-your-solana-swap-route-has-so-many-hops
+
+$SOL #Solana #DeFi

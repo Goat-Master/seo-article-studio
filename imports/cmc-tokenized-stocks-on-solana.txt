@@ -1,0 +1,21 @@
+Tesla and Apple now trade on Solana 24/7, as tokens. Worth knowing what you're actually holding.
+
+Tokenized stocks are SPL tokens issued against real shares held by a custodian. xStocks (TSLAx, AAPLx and others) are the best-known on Solana.
+
+What you get:
+- a claim on the issuer, not a share in your name
+- usually no voting rights
+- access depends on your country (xStocks exclude US persons)
+
+The weekend catch: the stock market closes, the token doesn't. With no live share price, it trades on its own supply and demand, often in thinner pools. News on a Saturday can move it, and the gap closes when markets reopen.
+
+Before swapping into one:
+- get the official token address from the issuer's own site and compare
+- open it in an explorer and check the extensions and authorities
+- watch price impact, especially outside US market hours
+- keep slippage tight
+
+The full checklist for newer, thinner tokens:
+https://swap.io/learn/trading-new-low-liquidity-tokens-safely/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=tokenized-stocks-on-solana
+
+$SOL #Solana #RWA

@@ -1,0 +1,22 @@
+Your Solana swap filled, nothing failed, but the output was way under the quote. You may have been sandwiched.
+
+How it plays out:
+1. A bot buys right before your swap and pushes the price up
+2. Your swap fills at that worse price, still inside your slippage
+3. The bot sells right after you
+
+The key detail: your slippage setting is the bot's budget. 10% slippage on a thin token lets it take almost 10%. At 1% it can take about 1%, and anything more makes your swap fail instead.
+
+Ways to shrink the risk:
+- lowest slippage that still fills, raised in small steps
+- split big orders in thin pools
+- check if your app submits transactions privately
+- skip the first chaotic minutes of a pump
+- read minimum received, not just the estimate
+
+Want to check a past swap? Open it in an explorer and look at the transactions just before and after yours in the same block.
+
+How slippage, price impact and minimum received fit together:
+https://swap.io/learn/slippage-price-impact-minimum-received/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=sandwich-attacks-on-solana
+
+$SOL #Solana #MEV

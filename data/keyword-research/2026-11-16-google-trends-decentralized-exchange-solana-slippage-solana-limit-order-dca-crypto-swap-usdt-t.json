@@ -1,0 +1,65 @@
+{
+  "source": "google-trends",
+  "seed": "decentralized exchange, solana slippage, solana limit order, dca crypto, swap usdt to usdc",
+  "location": "Worldwide",
+  "language": "English",
+  "period": "past 3 months",
+  "collectedAt": "2026-11-16T11:20:00.000Z",
+  "rows": [
+    {
+      "keyword": "decentralized exchange",
+      "kind": "seed",
+      "interest": 16
+    },
+    {
+      "keyword": "solana slippage",
+      "kind": "seed",
+      "interest": 0
+    },
+    {
+      "keyword": "solana limit order",
+      "kind": "seed",
+      "interest": 0
+    },
+    {
+      "keyword": "dca crypto",
+      "kind": "seed",
+      "interest": 1
+    },
+    {
+      "keyword": "swap usdt to usdc",
+      "kind": "seed",
+      "interest": 0
+    },
+    {
+      "keyword": "best decentralized crypto exchange",
+      "kind": "rising",
+      "change": "+110%",
+      "relatedTo": "decentralized exchange"
+    },
+    {
+      "keyword": "what is a decentralized exchange",
+      "kind": "rising",
+      "change": "+70%",
+      "relatedTo": "decentralized exchange"
+    },
+    {
+      "keyword": "crypto dca calculator",
+      "kind": "rising",
+      "change": "+90%",
+      "relatedTo": "dca crypto"
+    },
+    {
+      "keyword": "dca meaning crypto",
+      "kind": "rising",
+      "change": "+60%",
+      "relatedTo": "dca crypto"
+    },
+    {
+      "keyword": "dca meaning in crypto",
+      "kind": "rising",
+      "change": "+60%",
+      "relatedTo": "dca crypto"
+    }
+  ]
+}

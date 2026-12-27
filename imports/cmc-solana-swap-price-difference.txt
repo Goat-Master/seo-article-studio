@@ -1,0 +1,17 @@
+Same pair, same amount, two swap apps, two different quotes. Why?
+
+1. Different liquidity: not every app sees every Raydium, Orca, Meteora or Phoenix pool, or the same market makers
+2. Different routes: one splits across three pools, another goes through one pool or chains via USDC
+3. Fees in different places: some apps include their fee in the shown output, others reveal it on the confirm screen
+4. Different slippage defaults: similar estimates, very different minimum received
+5. Stale quotes: a quote 10 seconds older can already be off on a volatile token
+6. Priority and landing settings: these change your SOL cost, not the token output
+
+To compare fairly: same slippage in both apps, refresh at the same moment, compare minimum received, check the confirm screen for fees, and repeat with a second amount because the ranking can flip with size.
+
+Most visible gaps shrink a lot once settings and fees match.
+
+How aggregators build routes on Solana:
+https://swap.io/learn/how-dex-aggregators-find-better-routes-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=solana-swap-price-difference
+
+$SOL #Solana #DeFi

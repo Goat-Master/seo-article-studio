@@ -1,0 +1,14 @@
+DEX, DEX aggregator, meta-aggregator. Three layers, often confused.
+
+1. DEX: you trade against that DEX's own pools.
+2. DEX aggregator: searches pools across many DEXs and may split your trade or hop through SOL or USDC.
+3. Meta-aggregator: asks several routing providers for a quote on the same trade and compares what comes back.
+
+Aggregators route differently, so they don't always quote the same amount at the same moment.
+
+What no layer changes: quotes move, slippage still sets your minimum received, and thin liquidity stays thin. You still sign the transaction, so read the token address and minimum received first.
+
+How the routing works:
+https://swap.io/learn/how-dex-aggregators-find-better-routes-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=what-is-a-meta-aggregator
+
+$SOL #Solana #DeFi

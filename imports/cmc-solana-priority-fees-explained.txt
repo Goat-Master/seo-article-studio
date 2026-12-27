@@ -1,0 +1,20 @@
+Solana swap keeps expiring when the network is busy? That's where priority fees come in.
+
+Base fee: fixed, 0.000005 SOL per signature.
+Priority fee: optional, compute units × price per unit. It gives the validator a reason to include your transaction first.
+
+Raise it when:
+- Swaps expire with "blockhash not found" during congestion
+- A token is suddenly popular and everyone hits the same pools
+
+It won't help when:
+- The swap failed on slippage (the price moved past your minimum)
+- You don't have enough SOL for fees
+- The network is quiet
+
+Step up one level, not straight to max. A higher fee improves your chances but never guarantees inclusion.
+
+How a Solana swap works, start to finish:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=solana-priority-fees
+
+$SOL #Solana #DeFi

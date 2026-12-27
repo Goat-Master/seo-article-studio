@@ -1,0 +1,21 @@
+Swapping tokens on your phone? The screen hides the numbers that matter most.
+
+Two ways to swap on mobile:
+- inside your wallet: quick, but you only see the route it offers
+- a swap app in your wallet's built-in browser (or Chrome on Android, via Mobile Wallet Adapter)
+
+What's usually collapsed or cut off:
+- minimum received: the big number is only an estimate
+- price impact
+- the full token address: tickers and logos can be copied
+- slippage, often behind a small gear icon, and a wide setting can carry over from your last trade
+
+Three mobile habits worth having:
+- open swap apps from a bookmark, never from a link in a message
+- read the signing prompt instead of tapping through it
+- if the wallet prompt takes ages, go back and refresh the quote
+
+Step-by-step, with what each number on the screen means:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=how-to-swap-tokens-on-your-phone
+
+$SOL #Solana #DeFi

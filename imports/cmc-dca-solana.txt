@@ -1,0 +1,17 @@
+Not sure when to buy? Dollar-cost averaging takes the timing question away.
+
+How it works: split one purchase into equal parts on a schedule. 1,000 USDC becomes 100 USDC a week for ten weeks. Equal amounts buy more when the price is low and less when it's high, so your average entry spreads across the period.
+
+On Solana, a recurring order runs each purchase from your own wallet. Every run is a normal swap: network fee, pool fees, the market price at that moment.
+
+What DCA doesn't do:
+- It won't rescue a token that keeps falling
+- In a steady uptrend, one early buy would have cost less
+- It doesn't remove a token's own risks (check the mint, liquidity, authorities)
+
+Before setting one up: check per-execution fees, keep enough balance for every run, and keep some SOL for network fees.
+
+See how amount, frequency and number of buys fit together on a SOL/USDC recurring order:
+https://swap.io/r/SOL-USDC?utm_source=coinmarketcap&utm_medium=article&utm_campaign=dollar-cost-averaging-crypto-on-solana
+
+$SOL #Solana #DCA

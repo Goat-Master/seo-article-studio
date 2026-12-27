@@ -1,0 +1,14 @@
+"Solana fees are basically zero." Mostly true, but a swap can involve five different costs:
+
+1. Network fee: 5,000 lamports per signature (0.000005 SOL). A fraction of a cent.
+2. Priority fee: optional, priced per compute unit. Small most days, the biggest SOL cost when the network is busy.
+3. Pool fees: every pool in your route takes a cut. They're already inside the quoted output, not a separate line.
+4. Rent: the first time you receive a token, a new token account locks ~0.002 SOL. That's 400x the network fee, which is why your SOL balance drops more than expected. It's a deposit and comes back when the account is closed.
+5. App or wallet fees: some in-wallet swaps add a percentage on top. Check the quote details.
+
+Cheapest habits: normal priority unless the network is busy, watch price impact on thin tokens (it dwarfs every fee), and close empty token accounts to get rent back.
+
+Step-by-step swap guide, including where each cost shows up:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=solana-swap-fees-explained
+
+$SOL #Solana #DeFi

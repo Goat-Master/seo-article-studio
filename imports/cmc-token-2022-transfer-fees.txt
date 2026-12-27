@@ -1,0 +1,21 @@
+Swapped into a Solana token and got a few % less than the quote? Check if it's a Token-2022 token.
+
+Solana has two token programs. The newer one, Token-2022 (Token Extensions), lets issuers switch on extras. One of them is a transfer fee: a cut taken every time the token moves.
+
+What that means for swaps:
+- you receive less than what left the pool
+- selling pays it again, since moving into a pool is a transfer
+- a route with two hops through the token can pay it twice
+- whoever holds the fee authority can raise it later
+
+Other extensions to look for on a memecoin:
+- permanent delegate: an address that can move or burn anyone's balance
+- transfer hook: custom code on every transfer, which can block sells
+- non-transferable or frozen-by-default accounts
+
+All of it is visible in a minute: open the token in Solscan or Solana Explorer and read its extensions before buying.
+
+The full pre-swap checklist for newer tokens:
+https://swap.io/learn/trading-new-low-liquidity-tokens-safely/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=solana-token-2022-transfer-fees
+
+$SOL #Solana #Memecoins

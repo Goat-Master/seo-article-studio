@@ -1,0 +1,14 @@
+Withdrew USDT to a Solana wallet and want SOL? Do it in this order.
+
+1. Confirm the network. If you withdrew on Tron or Ethereum, the USDT won't show in a Solana wallet and can't be swapped there.
+2. Check it's the verified USDT, not a lookalike that arrived uninvited.
+3. Sort out fees. Withdraw a little SOL too, or use a gasless swap if your app has one.
+4. Swap: USDT in, SOL out. Read the minimum received before approving.
+5. Keep some SOL afterwards for future fees.
+
+Sending SOL back to an exchange later? Use its Solana deposit address.
+
+Swap USDT to SOL from your own wallet:
+https://swap.io/s/USDT-SOL?utm_source=coinmarketcap&utm_medium=article&utm_campaign=swap-usdt-to-sol
+
+$SOL $USDT #Solana #DeFi

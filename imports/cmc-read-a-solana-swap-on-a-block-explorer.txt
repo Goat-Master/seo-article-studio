@@ -1,0 +1,18 @@
+Swap came back short, failed, or never showed up? The block explorer has the real answer.
+
+Grab the transaction signature from your wallet's activity tab and open it on Solscan or Solana Explorer. Then check:
+
+- Status: "Failed" means nothing was swapped. Solana transactions are all or nothing.
+- Fee: failed swaps still pay the small network fee.
+- Token balance changes: what you actually received, after pool fees.
+- Instructions: the route, pool by pool (Raydium, Orca, Meteora...).
+- Program logs: the last lines usually say why a swap failed, often slippage.
+
+Can't find the signature at all? The transaction most likely expired before landing, and your tokens never moved.
+
+An explorer only reads the chain. Nobody can "recover" a swap from it, so never connect your wallet to sites that claim they can.
+
+Step-by-step guide to swapping tokens on Solana:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=read-a-solana-swap-on-a-block-explorer
+
+$SOL #Solana #DeFi

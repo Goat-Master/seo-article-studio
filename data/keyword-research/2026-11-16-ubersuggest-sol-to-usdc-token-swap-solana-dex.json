@@ -1,0 +1,69 @@
+{
+  "source": "ubersuggest",
+  "seed": "sol to usdc, token swap, solana dex",
+  "location": "United States",
+  "language": "English",
+  "collectedAt": "2026-11-16T11:30:00.000Z",
+  "rows": [
+    {
+      "keyword": "sol to usdc",
+      "kind": "seed",
+      "volume": 0,
+      "sd": 12
+    },
+    {
+      "keyword": "token swap",
+      "kind": "seed",
+      "volume": 70,
+      "sd": 60
+    },
+    {
+      "keyword": "solana dex",
+      "kind": "seed",
+      "volume": 0,
+      "sd": 17
+    },
+    {
+      "keyword": "coin swap app",
+      "kind": "idea",
+      "volume": 30,
+      "sd": 68,
+      "cpc": 2.7
+    },
+    {
+      "keyword": "swap coin price",
+      "kind": "idea",
+      "volume": 30,
+      "sd": 30,
+      "cpc": 2.83
+    },
+    {
+      "keyword": "how to swap token",
+      "kind": "question"
+    },
+    {
+      "keyword": "how to convert usdc to solana",
+      "kind": "question"
+    },
+    {
+      "keyword": "what is usdc solana",
+      "kind": "question"
+    },
+    {
+      "keyword": "how to convert usdc from solana to eth",
+      "kind": "question"
+    },
+    {
+      "keyword": "does usdc lose value",
+      "kind": "question"
+    },
+    {
+      "keyword": "is usdc backed by usd",
+      "kind": "question"
+    },
+    {
+      "keyword": "can you convert usdc to usd",
+      "kind": "question"
+    }
+  ]
+}

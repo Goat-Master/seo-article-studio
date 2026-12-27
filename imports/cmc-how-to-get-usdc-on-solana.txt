@@ -1,0 +1,14 @@
+Need USDC on Solana? The right route depends on where your money is now.
+
+Already on Solana: swap. Pick your token, choose USDC, confirm. One transaction, usually seconds. Keep some SOL back for fees.
+
+On another chain: bridge. For USDC, look for Circle's CCTP, which burns USDC on the source chain and mints native USDC on Solana. Send a small test first.
+
+On an exchange: withdraw. Select Solana as the network and check the withdrawal fee. Picking the wrong network is the costliest mistake in this list.
+
+One check for all three: anyone can make a token called USDC with the same logo, and bridged versions can look similar. Compare the token address in your wallet with the one in Circle's own docs.
+
+When a swap, a bridge or an exchange is the right tool:
+https://swap.io/learn/dex-vs-aggregator-vs-bridge-vs-cex/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=how-to-get-usdc-on-solana
+
+$SOL $USDC #Solana

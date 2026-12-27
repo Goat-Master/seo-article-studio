@@ -1,0 +1,18 @@
+Swapped into the wrong token on Solana? It can't be reversed. Nobody can do it for you: not your wallet, not the app, not "support".
+
+What to do first: open the transaction in an explorer and find what you received. Check whether its address matches the project's site, whether pools hold real liquidity, and what authorities it has.
+
+Then:
+- real token, wrong choice: compare the cost of swapping back now against waiting
+- thin token: check price impact on the whole balance, smaller pieces may cost less
+- fake token: try selling a small amount. Don't keep raising slippage to force it through
+- happened on a fake site and you signed something odd: move what's left to a new wallet
+
+Ignore anyone in your DMs offering to recover it. No real process ever needs your seed phrase or a signature to "unlock a refund".
+
+Next time, paste the token's address rather than searching by name, and read the output token on the signing prompt.
+
+What to check on the swap screen before you sign:
+https://swap.io/learn/how-to-swap-tokens-on-solana/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=swapped-the-wrong-token-on-solana
+
+$SOL #Solana #Memecoins

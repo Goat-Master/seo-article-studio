@@ -1,0 +1,19 @@
+Why does 1 JitoSOL cost more than 1 SOL?
+
+Liquid staking tokens (LSTs) are receipts for staked SOL. You deposit SOL into a stake pool, it gets delegated to validators, and you get a token you can still trade. Rewards build up inside the token, so each one is redeemable for a little more SOL every epoch.
+
+Common ones on Solana: JitoSOL, mSOL, JupSOL, bSOL, INF.
+
+Two exits:
+- Swap back to SOL: instant, market price, can sit slightly under the redemption rate
+- Delayed unstake via the pool: exact rate, about 2 to 3 days
+
+Before swapping into one:
+- smaller LSTs can have thin liquidity, so exits cost more
+- the stake pool's contract holds the SOL
+- copycat tokens reuse names and logos, verify on the protocol's own site
+
+How to size trades in tokens with thin liquidity:
+https://swap.io/learn/trading-new-low-liquidity-tokens-safely/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=solana-liquid-staking-tokens
+
+$SOL #Solana #LiquidStaking

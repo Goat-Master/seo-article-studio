@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platforms · DeFi Article Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .report-wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 60px; }
+    .report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .report-head h1 { font-size: 20px; margin: 0; }
+    .report-meta { color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
+    .section-title { font-size: 15px; margin: 26px 0 10px; }
+    .cand h3 { margin: 0; font-size: 15px; }
+    .cand p { margin: 6px 0; font-size: 13px; line-height: 1.5; }
+    .facts { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; font-size: 13px; margin: 10px 0; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; overflow-wrap: anywhere; }
+    .score { font-size: 13px; font-weight: 600; }
+    .checklist { background: var(--panel-2); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 10px; }
+    .checklist ol { margin: 6px 0 0; padding-left: 20px; }
+    .decided { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .err-box { border: 1px solid var(--danger); color: var(--danger); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 10px 0; }
+    .flag { font-size: 13px; padding: 4px 0; }
+    select.history { width: auto; margin: 0; padding: 6px 10px; font-size: 13px; }
+    a { color: inherit; }
+    @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .facts dt { margin-top: 6px; } }
+  </style>
+</head>
+<body>
+  <nav class="agent-tabs">
+    <a href="/seo-report.html">Agent 1 · SEO report</a>
+    <a href="/">Agent 2 · Articles</a>
+    <a href="/platforms.html" class="active">Agent 3 · Platforms</a>
+  </nav>
+  <div class="report-wrap">
+    <div class="report-head">
+      <h1>◆ Platforms</h1>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select class="history" id="history"></select>
+        <button class="ghost small" id="runNow">Run now</button>
+      </div>
+    </div>
+    <div class="report-meta" id="meta">Loading…</div>
+    <div id="report"></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fmt = (iso) => (iso ? new Date(iso).toLocaleString() : "never");
+    const link = (u) => (/^https?:\/\//.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : esc(u || "—"));
+    let state = null;
+    let shown = null;
+
+    function toast(msg, kind = "") {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.className = "toast " + kind;
+      setTimeout(() => t.classList.add("hidden"), 3800);
+    }
+
+    async function api(path, opts) {
+      const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) location.href = "/";
+      if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+      return data;
+    }
+
+    function checklist(c) {
+      const signup = /^https?:\/\//.test(c.signupUrl) ? c.signupUrl : c.homepage;
+      const last =
+        c.posting === "api"
+          ? `Tell Claude the account is ready. It writes the publisher for ${esc(c.name)} (${esc(c.postingNote || "posting API")}), then it appears in the sidebar to connect, and the writer starts posting there with its own variants.`
+          : `Tell Claude the account is ready. ${esc(c.name)} has no posting API, so Claude posts there through Chrome, like CoinMarketCap.`;
+      return `<div class="checklist"><strong>Next steps</strong><ol>
+        <li>Sign up at ${link(signup)} with the team account (accounts@swap.io). Claude doesn't create accounts.</li>
+        <li>Fill the profile: name Swap.io, website https://swap.io, the standard description.</li>
+        <li>${last}</li></ol></div>`;
+    }
+
+    function candHtml(c) {
+      const s = c.scores;
+      const actions =
+        c.status === "open"
+          ? `<div class="actions"><button data-approve="${c.id}">Approve</button><button class="ghost" data-reject="${c.id}">Reject</button></div>`
+          : `<div class="decided">${c.status === "approved" ? "✓ Approved" : "✕ Rejected"} by @${esc(c.decidedBy)} · ${fmt(c.decidedAt)}</div>`;
+      return `<div class="card cand">
+        <div class="row1"><h3>${esc(c.name)}</h3><span class="score">${c.score}/10</span></div>
+        <div class="meta">${esc(c.type)}${c.fromSanti ? ` · from Santi's tab (${esc(c.fromSanti)})` : " · found on the web"}</div>
+        <p>${esc(c.whyFits)}</p>
+        <dl class="facts">
+          <dt>Website</dt><dd>${link(c.homepage)}</dd>
+          <dt>Posting</dt><dd>${c.posting === "api" ? "API" : "Manual"}${c.postingNote ? ` · ${esc(c.postingNote)}` : ""}</dd>
+          <dt>Link check</dt><dd>${esc(c.linkCheck)}${c.samplePostUrl ? ` · ${link(c.samplePostUrl)}` : ""}</dd>
+          <dt>Cost</dt><dd>${esc(c.cost || "—")}</dd>
+          <dt>Score</dt><dd>relevance ${s.relevance} · editorial ${s.editorial} · audience ${s.audience} · link ${s.link} · page ${s.page}</dd>
+          ${c.risks ? `<dt>Risks</dt><dd>${esc(c.risks)}</dd>` : ""}
+        </dl>
+        ${c.status === "approved" ? checklist(c) : ""}
+        ${actions}
+      </div>`;
+    }
+
+    function render() {
+      const runs = state.runs || [];
+      const r = runs.find((x) => x.id === shown) || runs[0];
+      $("#history").innerHTML = runs.map((x) => `<option value="${x.id}" ${x === r ? "selected" : ""}>${fmt(x.createdAt)}</option>`).join("");
+      $("#history").style.display = runs.length > 1 ? "" : "none";
+      $("#runNow").disabled = state.running;
+      $("#runNow").textContent = state.running ? "Running…" : "Run now";
+      $("#meta").textContent = state.running
+        ? "The agent is reading the sheet and searching the web. This takes several minutes; the page updates when it finishes."
+        : `Runs weekly, a day after the SEO report. Suggests free article platforms scoring 6/10 or more. Last run ${fmt(state.lastRunAt)} · next ${fmt(state.nextRunAt)}`;
+      const err = state.lastError && (!r || state.lastRunAt > r.createdAt) ? `<div class="err-box">Last run failed: ${esc(state.lastError)}</div>` : "";
+      if (!r) {
+        $("#report").innerHTML = err + `<p class="muted">No suggestions yet. Click Run now, or wait for the weekly run.</p>`;
+        return;
+      }
+      const open = r.candidates.filter((c) => c.status === "open").length;
+      $("#report").innerHTML = `${err}
+        ${r.sheetError ? `<div class="err-box">The sheet couldn't be read: ${esc(r.sheetError)} These suggestions come from the web only.</div>` : ""}
+        <div class="card"><p style="margin:0;font-size:14px;line-height:1.55">${esc(r.summary)}</p></div>
+        <h2 class="section-title">Suggested platforms${open ? ` · ${open} to review` : ""}</h2>
+        ${r.candidates.map(candHtml).join("") || `<p class="muted">Nothing new passed the checks this week.</p>`}
+        ${(r.dropped || []).length ? `<h2 class="section-title">Checked but not suggested</h2>
+          <p class="muted" style="font-size:13px">The summary above is the research before the app's own checks. These didn't pass:</p>
+          ${r.dropped.map((d) => `<div class="flag"><strong>${esc(d.name)}</strong>: ${esc(d.reason)}</div>`).join("")}` : ""}
+        ${r.briefFlags.length ? `<h2 class="section-title">For Santi: texts that break the SEO brief</h2>
+          <p class="muted" style="font-size:13px">Ready-to-paste texts in Santi's tab with a "best rate" claim or the routing provider list. Worth fixing before they go out.</p>
+          ${r.briefFlags.map((f) => `<div class="flag"><strong>${esc(f.id)}</strong> ${esc(f.site)}: ${esc(f.problem)}</div>`).join("")}` : ""}`;
+    }
+
+    async function load() {
+      try {
+        state = await api("/api/platform-agent");
+        render();
+      } catch (err) {
+        $("#meta").textContent = err.message;
+      }
+      if (state?.running) setTimeout(load, 20000);
+    }
+
+    $("#history").addEventListener("change", (e) => { shown = e.target.value; render(); });
+    $("#runNow").addEventListener("click", async () => {
+      try {
+        state = await api("/api/platform-agent/run-now", { method: "POST" });
+        render();
+        setTimeout(load, 20000);
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    });
+    $("#report").addEventListener("click", async (e) => {
+      const id = e.target.dataset.approve || e.target.dataset.reject;
+      if (!id) return;
+      const r = state.runs.find((x) => x.id === shown) || state.runs[0];
+      e.target.disabled = true;
+      try {
+        await api(`/api/platform-agent/${r.id}/candidates/${id}`, { method: "POST", body: JSON.stringify({ approve: !!e.target.dataset.approve }) });
+        toast(e.target.dataset.approve ? "Approved ✓ Next steps are on the card." : "Rejected", "ok");
+        await load();
+      } catch (err) {
+        e.target.disabled = false;
+        toast(err.message, "err");
+      }
+    });
+    load();
+  </script>
+</body>
+</html>

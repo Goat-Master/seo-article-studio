@@ -1,0 +1,21 @@
+Getting funds onto Solana for the first time? Three routes, three different traps.
+
+From an exchange account:
+- Choose the Solana network on the withdrawal screen. USDC exists on many chains.
+- Compare the first and last characters of the address you pasted.
+- Send a small test first, then the rest.
+
+From Ethereum, Base, Arbitrum or another chain:
+- Use an established bridge, typed in yourself (fake bridge sites are common).
+- Check whether you receive native or wrapped tokens. Native USDC trades in the deepest Solana pools.
+- Arrive with a little SOL. A wallet with zero SOL can't pay fees, so it can't even swap.
+
+Starting from cash:
+- Buying straight into a Solana wallet skips both withdrawals and bridges.
+
+Once the funds land, swapping is its own step: verify the mint, read the quote, keep SOL for fees.
+
+How DEXs, aggregators, bridges and exchanges differ:
+https://swap.io/learn/dex-vs-aggregator-vs-bridge-vs-cex/?utm_source=coinmarketcap&utm_medium=article&utm_campaign=how-to-move-tokens-to-solana
+
+$SOL #Solana #Crypto
